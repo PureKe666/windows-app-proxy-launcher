@@ -1,0 +1,14 @@
+name: Windows smoke tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check PowerShell 5.1 scripts and proxy validation
+        shell: powershell
+        run: .\tests\Smoke.ps1
